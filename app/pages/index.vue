@@ -457,10 +457,32 @@
           <div class="w-24 h-1 bg-sky-300 mx-auto mt-4 rounded-full"></div>
         </div>
 
-        <div class="flex flex-col sm:flex-row gap-6 md:gap-10 justify-center items-center">
-          
-          <!-- Order Cheki Card -->
-          <div class="card bg-white w-full max-w-[320px] shadow-xl hover:shadow-sky-300/50 transition-all duration-300 border-2 border-pink-100 group">
+        <div class="flex flex-col gap-6 md:gap-10 justify-center items-center">
+
+          <!-- Special Order Card: tampil hanya jika image dan form tersedia -->
+          <div v-if="hasSpecialOrder" class="card bg-white w-full max-w-[680px] shadow-xl hover:shadow-purple-300/50 transition-all duration-300 border-2 border-purple-100 group sm:flex-row">
+            <figure class="relative h-64 sm:h-auto sm:w-1/2 m-4 rounded-xl overflow-hidden">
+              <img
+                :src="specialOrder.image"
+                alt="Special Order"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              />
+            </figure>
+            <div class="card-body items-center text-center sm:items-start sm:text-left justify-center">
+              <h2 class="card-title text-2xl font-bold text-purple-700">Special Order</h2>
+              <p class="text-gray-500 text-sm mb-4">Kesempatan terbatas untuk mendapatkan pesanan spesial Lluvia. Jangan lewatkan sebelum kuotanya habis!</p>
+              <div class="card-actions">
+                <a :href="specialOrder.form" target="_blank" rel="noopener noreferrer" class="btn bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white border-none rounded-full px-8 shadow-md hover:shadow-lg hover:-translate-y-1 transition-all">
+                  <Icon name="mdi:star-outline" class="w-5 h-5 mr-1" /> Pesan Special Order
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-6 md:gap-10 justify-center items-center w-full">
+            <!-- Order Cheki Card -->
+            <div class="card bg-white w-full max-w-[320px] shadow-xl hover:shadow-sky-300/50 transition-all duration-300 border-2 border-pink-100 group">
             <figure class="relative h-64 m-4 rounded-xl overflow-hidden">
               <img 
                 :src="chekiImage" 
@@ -480,23 +502,24 @@
             </div>
           </div>
 
-          <!-- Order Merch Card -->
-          <div class="card bg-white w-full max-w-[320px] shadow-xl hover:shadow-sky-300/50 transition-all duration-300 border-2 border-sky-100 group">
-            <figure class="relative h-64 m-4 rounded-xl overflow-hidden">
-              <img 
-                :src="merchImage" 
-                alt="Official Merch" 
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                loading="lazy"
-              />
-            </figure>
-            <div class="card-body items-center text-center pt-0 pb-8">
-              <h2 class="card-title text-2xl font-bold text-sky-700">Official Merch</h2>
-              <p class="text-gray-500 text-sm mb-4">Koleksi merchandise resmi Lluvia untuk menemanimu!</p>
-              <div class="card-actions">
-                <a :href="merchFormLink" target="_blank" class="btn bg-gradient-to-r from-sky-400 to-indigo-500 hover:from-sky-500 hover:to-indigo-600 text-white border-none rounded-full px-8 shadow-md hover:shadow-lg hover:-translate-y-1 transition-all">
-                  <Icon name="mdi:shopping-outline" class="w-5 h-5 mr-1" /> Lihat Katalog
-                </a>
+            <!-- Order Merch Card -->
+            <div class="card bg-white w-full max-w-[320px] shadow-xl hover:shadow-sky-300/50 transition-all duration-300 border-2 border-sky-100 group">
+              <figure class="relative h-64 m-4 rounded-xl overflow-hidden">
+                <img 
+                  :src="merchImage" 
+                  alt="Official Merch" 
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
+                />
+              </figure>
+              <div class="card-body items-center text-center pt-0 pb-8">
+                <h2 class="card-title text-2xl font-bold text-sky-700">Official Merch</h2>
+                <p class="text-gray-500 text-sm mb-4">Koleksi merchandise resmi Lluvia untuk menemanimu!</p>
+                <div class="card-actions">
+                  <a :href="merchFormLink" target="_blank" class="btn bg-gradient-to-r from-sky-400 to-indigo-500 hover:from-sky-500 hover:to-indigo-600 text-white border-none rounded-full px-8 shadow-md hover:shadow-lg hover:-translate-y-1 transition-all">
+                    <Icon name="mdi:shopping-outline" class="w-5 h-5 mr-1" /> Lihat Katalog
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -764,6 +787,16 @@ const merchImage = computed(() => {
   const cta = ctaData.value?.data?.find(c => c.name === 'merch')
   return cta?.image || '/images/merch.webp'
 })
+
+const specialOrder = computed(() => {
+  const cta = ctaData.value?.data?.find(c => c.name === 'special')
+  return {
+    image: cta?.image?.trim() || '',
+    form: cta?.form?.trim() || '',
+  }
+})
+
+const hasSpecialOrder = computed(() => Boolean(specialOrder.value.image && specialOrder.value.form))
 
 // ============================================================
 // MEMBERS STATE & LOGIC
